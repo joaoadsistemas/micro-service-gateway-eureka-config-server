@@ -1,0 +1,24 @@
+server:
+  port: 0
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/keyclock-test
+  data:
+    mongodb:
+      username: admin
+      password: password
+      host: localhost
+      port: 27016
+      database: order-mongodb
+      authentication-database: admin
+
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.security.oauth2: TRACE
+    org.springframework.web.filter: TRACE

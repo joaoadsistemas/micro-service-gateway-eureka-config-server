@@ -1,0 +1,31 @@
+server:
+  port: 0
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          order-service:
+            provider: keycloak
+            client-id: user-service
+            client-secret: FbHdlE5ztx4hVJmRLU5qgX0xtixnrAtN
+            authorization-grant-type: client_credentials
+            scope: openid
+
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/keyclock-test
+
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/keyclock-test
+
+  data:
+    mongodb:
+      username: admin
+      password: password
+      host: localhost
+      port: 27017
+      database: user-mongodb
+      authentication-database: admin

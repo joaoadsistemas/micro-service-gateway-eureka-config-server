@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  user-mongodb:
+    image: mongo:7
+    container_name: user-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - user_mongodb_data:/data/db
+
+  order-mongodb:
+    image: mongo:7
+    container_name: order-mongodb
+    restart: unless-stopped
+    ports:
+      - "27016:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - order_mongodb_data:/data/db
+
+volumes:
+  user_mongodb_data:
+  order_mongodb_data:
